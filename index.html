@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#f4f6f9" />
+    <meta name="theme-color" content="#1d232a" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Faizaan Alam | Full-stack &amp; Web3 Developer</title>
     <meta
@@ -41,9 +41,11 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem("faizaan-theme-v3")
-          if (t && t !== "ledger") document.documentElement.setAttribute("data-theme", t)
-        } catch (e) {}
+          var t = localStorage.getItem("faizaan-theme-v4") || "dark"
+          if (t !== "ledger") document.documentElement.setAttribute("data-theme", t)
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark")
+        }
       })()
     </script>
   </head>

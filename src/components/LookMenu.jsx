@@ -11,7 +11,7 @@ function readTheme() {
 
 function applyTheme(id) {
   const root = document.documentElement
-  if (id === defaultTheme) root.removeAttribute("data-theme")
+  if (id === "ledger") root.removeAttribute("data-theme")
   else root.setAttribute("data-theme", id)
 }
 

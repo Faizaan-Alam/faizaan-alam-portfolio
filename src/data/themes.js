@@ -1,10 +1,11 @@
 /**
- * Colour themes. "ledger" is the default blockchain palette.
+ * Colour themes. "dark" is the default; "ledger" is the light blockchain palette
+ * defined on :root itself.
  * Each id matches a :root[data-theme="..."] block in src/index.css.
  */
-export const THEME_STORAGE_KEY = "faizaan-theme-v3"
+export const THEME_STORAGE_KEY = "faizaan-theme-v4"
 
-export const defaultTheme = "ledger"
+export const defaultTheme = "dark"
 
 export const themes = [
   { id: "ledger", label: "Ledger", group: "light" },
