@@ -1,55 +1,58 @@
 import { useState } from "react"
 import { projects } from "../data/projects"
 
-function ProjectCard({ project, index }) {
-  const number = String(index + 1).padStart(2, "0")
+function tilt(e) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  const inner = e.currentTarget.firstElementChild
+  const r = e.currentTarget.getBoundingClientRect()
+  const x = (e.clientX - r.left) / r.width - 0.5
+  const y = (e.clientY - r.top) / r.height - 0.5
+  inner.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`
+}
 
+function untilt(e) {
+  e.currentTarget.firstElementChild.style.transform = ""
+}
+
+function Project({ project }) {
   return (
-    <article className="card-hover flex h-full flex-col border border-base-300 bg-base-100">
-      <div className="flex items-end justify-between border-b border-base-300 px-5 py-4">
-        <p className="font-mono-ui text-xs tracking-[0.2em] uppercase opacity-50">{number}</p>
-        <p className="font-mono-ui text-[11px] tracking-[0.16em] uppercase opacity-60">
+    <article className="project">
+      <div className="project-cover" onPointerMove={tilt} onPointerLeave={untilt}>
+        <div className="project-cover-inner">
+          {project.image ? <img src={project.image} alt="" loading="lazy" /> : null}
+        </div>
+      </div>
+      <div>
+        <p className="text-sm font-semibold" style={{ color: "var(--flood)" }}>
           {project.tag}
         </p>
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-2xl leading-tight">{project.title}</h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-base-content/75">
+        <h3 className="display mt-2 text-5xl sm:text-6xl">{project.title}</h3>
+        <p className="mt-4 max-w-[38rem]" style={{ color: "rgb(237 240 247 / 0.85)" }}>
           {project.description}
         </p>
         {project.highlights.length > 0 ? (
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-base-content/65">
+          <ul className="mt-3 max-w-[38rem] list-disc space-y-1 pl-5 text-[0.95rem]" style={{ color: "var(--mute)" }}>
             {project.highlights.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         ) : null}
-        <ul className="mt-4 flex flex-wrap gap-2">
+        <ul className="mt-5 flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
-            <li key={tech} className="badge badge-outline rounded-none">
+            <li key={tech} className="chip">
               {tech}
             </li>
           ))}
         </ul>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-wrap gap-3">
           {project.live ? (
-            <a
-              href={project.live}
-              className="btn btn-primary btn-sm"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live demo
+            <a href={project.live} className="btn-run" target="_blank" rel="noopener noreferrer">
+              Open live site
             </a>
           ) : null}
           {project.github ? (
-            <a
-              href={project.github}
-              className={`btn btn-sm ${project.live ? "btn-outline" : "btn-primary"}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
+            <a href={project.github} className="btn-line" target="_blank" rel="noopener noreferrer">
+              View code
             </a>
           ) : null}
         </div>
@@ -60,39 +63,62 @@ function ProjectCard({ project, index }) {
 
 export default function Projects() {
   const [showAll, setShowAll] = useState(false)
-  const featured = projects.filter((project) => project.featured)
-  const extra = projects.filter((project) => !project.featured)
-  const visible = showAll ? projects : featured
+  const featured = projects.filter((p) => p.featured)
+  const extra = projects.filter((p) => !p.featured)
 
   return (
-    <section id="projects" className="border-b border-base-300">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-8">
-        <header className="max-w-2xl">
-          <p className="font-mono-ui text-xs tracking-[0.22em] uppercase opacity-60">
-            04 · Projects
-          </p>
-          <h2 className="font-display mt-3 text-4xl tracking-tight">Things I have shipped.</h2>
-          <p className="mt-3 text-base-content/70">
-            Live demos are linked only when a public URL exists. Talksy is on the resume; its repository is not public.
-          </p>
-        </header>
+    <section id="projects" className="band">
+      <div className="wrap">
+        <h2 className="section-title">Things I have shipped.</h2>
+        <p className="lede">
+          Live links appear only where a public URL exists. Talksy is on my resume, but its repository
+          is private.
+        </p>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {visible.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+        <div className="mt-12">
+          {featured.map((project) => (
+            <Project key={project.id} project={project} />
           ))}
         </div>
 
         {extra.length > 0 ? (
-          <div className="mt-8">
+          <div className="border-t pt-10" style={{ borderColor: "var(--line)" }}>
             <button
               type="button"
-              className="btn btn-outline btn-sm"
+              className="btn-line"
               onClick={() => setShowAll((v) => !v)}
               aria-expanded={showAll}
+              aria-controls="more-projects"
             >
-              {showAll ? "Show featured only" : `Show ${extra.length} more on GitHub`}
+              {showAll ? "Hide smaller projects" : `Show ${extra.length} smaller projects`}
             </button>
+            {showAll ? (
+              <ul id="more-projects" className="mt-8 grid gap-x-12 md:grid-cols-2">
+                {extra.map((p) => (
+                  <li key={p.id} className="border-t py-6" style={{ borderColor: "var(--line)" }}>
+                    <p className="text-sm font-semibold" style={{ color: "var(--flood)" }}>
+                      {p.tag}
+                    </p>
+                    <h3 className="display mt-1 text-3xl">{p.title}</h3>
+                    <p className="mt-2 text-[0.95rem]" style={{ color: "var(--mute)" }}>
+                      {p.description}
+                    </p>
+                    <div className="mt-3 flex gap-5 text-[0.95rem] font-semibold">
+                      {p.live ? (
+                        <a href={p.live} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                          Live site
+                        </a>
+                      ) : null}
+                      {p.github ? (
+                        <a href={p.github} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                          Code
+                        </a>
+                      ) : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         ) : null}
       </div>

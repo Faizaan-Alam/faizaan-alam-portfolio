@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react"
 import { nav, personal } from "../data/personal"
-import ThemeSwitcher from "./ThemeSwitcher"
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [solid, setSolid] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.6)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
@@ -23,74 +22,65 @@ export default function Navbar() {
   const close = () => setOpen(false)
 
   return (
-    <header
-      className={`navbar sticky top-0 z-40 border-b border-base-300 bg-base-100 px-4 sm:px-8 ${
-        scrolled ? "shadow-sm" : ""
-      }`}
-    >
-      <div className="navbar-start gap-2">
-        <button
-          type="button"
-          className="btn btn-ghost btn-square lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? "✕" : "☰"}
-        </button>
-        <a href="#top" className="font-display text-lg tracking-tight">
-          {personal.firstName}
-          <span className="opacity-50"> {personal.lastName}</span>
+    <header className={`nav ${solid || open ? "is-solid" : ""}`}>
+      <div className="mx-auto flex h-16 max-w-[76rem] items-center justify-between gap-6 px-[var(--gutter)]">
+        <a href="#top" className="display text-2xl" style={{ color: "var(--chalk)" }}>
+          FA
         </a>
-      </div>
 
-      <nav className="navbar-center hidden lg:flex" aria-label="Primary">
-        <ul className="menu menu-horizontal gap-0 px-1 text-sm">
-          {nav.map((item) => (
-            <li key={item.id}>
-              <a href={`#${item.id}`} className="rounded-none">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+        <nav className="hidden lg:block" aria-label="Primary">
+          <ul className="flex gap-7 text-[0.95rem] font-medium">
+            {nav.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      <div className="navbar-end gap-2">
-        <ThemeSwitcher />
-        <a
-          href={personal.resumePath}
-          className="btn btn-primary btn-sm hidden sm:inline-flex"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Resume
-        </a>
+        <div className="flex items-center gap-3">
+          <a
+            href={personal.resumePath}
+            className="btn-run hidden sm:inline-flex"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resume
+          </a>
+          <button
+            type="button"
+            className="btn-line lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
 
       {open ? (
-        <div
+        <nav
           id="mobile-nav"
-          className="absolute top-full right-0 left-0 border-b border-base-300 bg-base-100 lg:hidden"
+          aria-label="Mobile"
+          className="border-t px-[var(--gutter)] pb-8 lg:hidden"
+          style={{ borderColor: "var(--line)", background: "var(--night)", minHeight: "calc(100dvh - 4rem)" }}
         >
-          <nav aria-label="Mobile">
-            <ul className="menu w-full p-4">
-              {nav.map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`} onClick={close}>
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href={personal.resumePath} target="_blank" rel="noopener noreferrer" onClick={close}>
-                  Resume
+          <ul className="pt-4">
+            {nav.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} onClick={close} className="display block py-2 text-5xl">
+                  {item.label}
                 </a>
               </li>
-            </ul>
-          </nav>
-        </div>
+            ))}
+            <li className="mt-6">
+              <a href={personal.resumePath} className="btn-run" target="_blank" rel="noopener noreferrer" onClick={close}>
+                Resume
+              </a>
+            </li>
+          </ul>
+        </nav>
       ) : null}
     </header>
   )

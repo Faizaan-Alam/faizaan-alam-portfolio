@@ -2,14 +2,12 @@ import { personal } from "../data/personal"
 
 export default function Footer() {
   return (
-    <footer className="border-t border-base-300">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-base-content/60 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <footer className="band">
+      <div className="mx-auto flex max-w-[76rem] flex-col gap-2 px-[var(--gutter)] py-8 text-sm sm:flex-row sm:justify-between lg:pr-[calc(var(--gutter)+4.5rem)]" style={{ color: "var(--mute)" }}>
         <p>
           © {new Date().getFullYear()} {personal.name}
         </p>
-        <p className="font-mono-ui text-xs tracking-[0.14em] uppercase">
-          Developer · Writer · Athlete
-        </p>
+        <p>Finish line. Thanks for running it.</p>
       </div>
     </footer>
   )

@@ -2,60 +2,30 @@ import { personal } from "../data/personal"
 
 export default function Hero() {
   return (
-    <section id="top" className="border-b border-base-300">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:py-24">
-        <div>
-          <p className="font-mono-ui mb-4 text-xs tracking-[0.22em] uppercase text-base-content/60">
-            {personal.kicker} · {personal.location}
-          </p>
-          <h1 className="font-display text-5xl leading-[1.05] tracking-tight text-base-content sm:text-6xl lg:text-7xl">
-            {personal.name}
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-base-content/80">{personal.headline}</p>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-base-content/70">
-            {personal.shortIntro}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#projects" className="btn btn-primary">
-              View projects
-            </a>
-            <a
-              href={personal.resumePath}
-              className="btn btn-outline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View resume
-            </a>
-            <a
-              href={personal.github}
-              className="btn btn-outline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-            <a href="#contact" className="btn btn-outline">
-              Contact
-            </a>
-          </div>
-          <p className="mt-6 max-w-xl text-sm text-base-content/60">{personal.availability}</p>
+    <section id="top" className="relative flex min-h-[100svh] items-end">
+      <div className="hero-scrim" aria-hidden="true" />
+      <div className="hero-in relative mx-auto w-full max-w-[76rem] px-[var(--gutter)] pt-28 pb-16 lg:pr-[calc(var(--gutter)+4.5rem)]">
+        <h1 className="hero-name">
+          <span>{personal.firstName}</span>
+          <span className="outline">{personal.lastName}</span>
+        </h1>
+        <p className="mt-8 max-w-xl text-xl leading-snug sm:text-2xl">
+          Full-stack developer, writer and 100m sprinter. B.Tech CSE (AI/ML) at GGSIPU, New Delhi.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" className="btn-run">
+            See my projects
+          </a>
+          <a href={personal.resumePath} className="btn-line" target="_blank" rel="noopener noreferrer">
+            Open resume
+          </a>
+          <a href={personal.github} className="btn-line" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
         </div>
-
-        <div className="flex justify-center lg:justify-end">
-          <figure className="w-56 sm:w-64">
-            <img
-              src={personal.photo}
-              alt={personal.photoAlt}
-              width="300"
-              height="300"
-              className="aspect-square w-full rounded-full border border-base-300 object-cover"
-            />
-            <figcaption className="font-mono-ui mt-3 text-center text-[11px] tracking-[0.18em] uppercase opacity-50">
-              {personal.name}
-            </figcaption>
-          </figure>
-        </div>
+        <p className="mt-10 max-w-md text-sm" style={{ color: "var(--mute)" }}>
+          Scroll to run the 100m. {personal.availability}
+        </p>
       </div>
     </section>
   )
