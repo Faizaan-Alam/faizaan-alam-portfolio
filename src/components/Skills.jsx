@@ -121,7 +121,7 @@ export default function Skills() {
           line.setAttribute("x2", (half + q.x).toFixed(1))
           line.setAttribute("y2", (half + q.y).toFixed(1))
           const lit = on === t.group
-          line.setAttribute("stroke", lit ? "#0f9d8a" : "#0e1726")
+          line.style.stroke = lit ? "var(--teal)" : "var(--ink)"
           line.setAttribute("stroke-opacity", (lit ? 0.9 : 0.05 + q.depth * 0.15).toFixed(2))
         }
       })
@@ -266,7 +266,7 @@ export default function Skills() {
                     hubRefs.current[i] = n
                   }}
                   r={active === id ? 7 : 4}
-                  fill={active === id ? "#0f9d8a" : "#5b5bf0"}
+                  style={{ fill: active === id ? "var(--teal)" : "var(--indigo)" }}
                 />
               ))}
             </svg>

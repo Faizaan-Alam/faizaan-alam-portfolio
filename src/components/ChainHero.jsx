@@ -12,7 +12,7 @@ const TEAL = new THREE.Color("#0f9d8a")
 const INK = new THREE.Color("#0e1726")
 const INDIGO = new THREE.Color("#5b5bf0")
 const BLOCKS = projects.filter((p) => p.featured)
-const STEP = 1.75
+const STEP = BLOCKS.length > 7 ? 1.55 : 1.75
 
 function blockPositions() {
   const n = BLOCKS.length
@@ -86,7 +86,7 @@ export default function ChainHero() {
     const edgeGeo = keep(new THREE.EdgesGeometry(boxGeo))
     const positions = blockPositions()
     const blocks = positions.map((pos, i) => {
-      const latest = i === positions.length - 1
+      const latest = i === 0
       const mat = keep(
         new THREE.MeshStandardMaterial({
           color: latest ? TEAL : 0xffffff,
@@ -128,6 +128,21 @@ export default function ChainHero() {
       chain.add(rod)
       links.push(rod)
     }
+
+    // Follow the page's colour theme: highlighted block, glow, and links.
+    function applyTheme() {
+      const cs = getComputedStyle(document.documentElement)
+      const teal = cs.getPropertyValue("--teal").trim() || "#0f9d8a"
+      const indigo = cs.getPropertyValue("--indigo").trim() || "#5b5bf0"
+      blocks.forEach((b, i) => {
+        if (i === 0) b.material.color.set(teal)
+        b.material.emissive.set(teal)
+      })
+      rodMat.color.set(indigo)
+    }
+    applyTheme()
+    const themeWatch = new MutationObserver(applyTheme)
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
 
     function resize() {
       const w = mount.clientWidth
@@ -262,6 +277,7 @@ export default function ChainHero() {
 
     return () => {
       cancelAnimationFrame(raf)
+      themeWatch.disconnect()
       io.disconnect()
       ro.disconnect()
       el.removeEventListener("pointermove", onMove)

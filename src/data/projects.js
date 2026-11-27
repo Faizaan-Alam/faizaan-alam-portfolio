@@ -19,9 +19,25 @@ export const projects = [
       "Live site used by Tekraze to present its services.",
       "Service catalogue, detail views, and lead capture in one page.",
     ],
-    technologies: ["Next.js", "React", "Vercel", "SEO"],
-    github: "",
+    technologies: ["Next.js", "React", "TypeScript", "Vercel", "SEO"],
+    github: "https://github.com/Faizaan-Alam/marketting.tekraze",
     live: "https://markettingtekraze.vercel.app",
+    image: "",
+  },
+  {
+    id: "bksport",
+    title: "BK Sports & Fitness",
+    tag: "Client site",
+    featured: true,
+    description:
+      "Website for BK Sports & Fitness, a sports shop in Paschim Vihar, Delhi, running since 1999. Shows the cricket, football, badminton and gym range, services like bat knocking and racket repair, and sends orders straight to WhatsApp.",
+    highlights: [
+      "Live site used by the shop.",
+      "Built for local search: shop details, services and delivery across India.",
+    ],
+    technologies: ["Next.js", "TypeScript", "Vercel"],
+    github: "https://github.com/Faizaan-Alam/bksport",
+    live: "https://bksport.vercel.app",
     image: "",
   },
   {
@@ -203,5 +219,18 @@ export const projects = [
     github: "https://github.com/Faizaan-Alam/web-based-wallet",
     live: "https://web-based-wallet-sigma.vercel.app",
     image: "/images/projects/wallet.svg",
+  },
+  {
+    id: "crochet",
+    title: "Crochet studio",
+    tag: "Showcase",
+    featured: false,
+    description:
+      "Single-page showcase for a handmade crochet studio: plushies, flowers, accessories and gifts. New pieces are added from a data file, and visitors can pick one of four colour themes.",
+    highlights: [],
+    technologies: ["Next.js", "TypeScript"],
+    github: "https://github.com/Faizaan-Alam/crochet-by-saima",
+    live: "https://crochet-by-saima.vercel.app",
+    image: "",
   },
 ]

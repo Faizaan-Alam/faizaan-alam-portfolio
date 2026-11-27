@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { nav, personal } from "../data/personal"
+import LookMenu from "./LookMenu"
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -29,7 +30,7 @@ export default function Navbar() {
         </a>
 
         <nav className="hidden lg:block" aria-label="Primary">
-          <ul className="flex gap-7 text-[0.95rem] font-medium">
+          <ul className="flex gap-5 text-[0.95rem] font-medium xl:gap-7">
             {nav.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`}>{item.label}</a>
@@ -39,6 +40,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <LookMenu />
           <a
             href={personal.resumePath}
             className="btn-run hidden sm:inline-flex"
