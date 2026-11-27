@@ -9,6 +9,22 @@
  */
 export const projects = [
   {
+    id: "tekraze-marketing",
+    title: "Tekraze marketing site",
+    tag: "Internship · Web",
+    featured: true,
+    description:
+      "Services site for Tekraze, built during my web development internship. A streaming-style catalogue of eleven services across brand, content, web, video and research, with a ranked top-10 row, episode-style categories, and quote requests.",
+    highlights: [
+      "Live site used by Tekraze to present its services.",
+      "Service catalogue, detail views, and lead capture in one page.",
+    ],
+    technologies: ["Next.js", "React", "Vercel", "SEO"],
+    github: "",
+    live: "https://markettingtekraze.vercel.app",
+    image: "",
+  },
+  {
     id: "pratibimb",
     title: "Pratibimb 4.0",
     tag: "Editorial",
@@ -168,7 +184,7 @@ export const projects = [
     tag: "Internship",
     featured: false,
     description:
-      "MERN job portal from the 3skil internship: JWT auth for seekers and employers, listings, and application management. Image uploads via Cloudinary.",
+      "MERN job portal: JWT auth for seekers and employers, listings, and application management. Image uploads via Cloudinary.",
     highlights: [],
     technologies: ["MongoDB", "Express", "React", "Node.js", "JWT", "Cloudinary"],
     github: "https://github.com/Faizaan-Alam/job-portal-app",

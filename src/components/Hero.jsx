@@ -1,60 +1,40 @@
+import { lazy, Suspense } from "react"
 import { personal } from "../data/personal"
+
+const ChainHero = lazy(() => import("./ChainHero"))
 
 export default function Hero() {
   return (
-    <section id="top" className="border-b border-base-300">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:py-24">
-        <div>
-          <p className="font-mono-ui mb-4 text-xs tracking-[0.22em] uppercase text-base-content/60">
-            {personal.kicker} · {personal.location}
-          </p>
-          <h1 className="font-display text-5xl leading-[1.05] tracking-tight text-base-content sm:text-6xl lg:text-7xl">
-            {personal.name}
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-base-content/80">{personal.headline}</p>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-base-content/70">
-            {personal.shortIntro}
+    <section id="top" className="relative flex min-h-[100svh] flex-col lg:flex-row lg:items-center">
+      <div className="relative mt-16 h-[44svh] w-full lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
+        <Suspense fallback={null}>
+          <ChainHero />
+        </Suspense>
+      </div>
+
+      <div className="pointer-events-none relative mx-auto w-full max-w-[76rem] px-[var(--gutter)] pb-16 lg:pt-24">
+        <div className="pointer-events-auto max-w-[34rem]">
+          <p className="hash">Full-stack &amp; Web3 developer, New Delhi</p>
+          <h1 className="display mt-4 text-[clamp(3rem,7vw,5.5rem)]">{personal.name}</h1>
+          <p className="mt-6 text-xl leading-snug" style={{ color: "var(--ink-soft)" }}>
+            I build dApps, on-chain identity systems, and the web apps around them. B.Tech CSE
+            (AI/ML) at GGSIPU.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#projects" className="btn btn-primary">
-              View projects
+            <a href="#projects" className="btn-run">
+              See my projects
             </a>
-            <a
-              href={personal.resumePath}
-              className="btn btn-outline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View resume
+            <a href={personal.resumePath} className="btn-line" target="_blank" rel="noopener noreferrer">
+              Open resume
             </a>
-            <a
-              href={personal.github}
-              className="btn btn-outline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={personal.github} className="btn-line" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
-            <a href="#contact" className="btn btn-outline">
-              Contact
-            </a>
           </div>
-          <p className="mt-6 max-w-xl text-sm text-base-content/60">{personal.availability}</p>
-        </div>
-
-        <div className="flex justify-center lg:justify-end">
-          <figure className="w-56 sm:w-64">
-            <img
-              src={personal.photo}
-              alt={personal.photoAlt}
-              width="300"
-              height="300"
-              className="aspect-square w-full rounded-full border border-base-300 object-cover"
-            />
-            <figcaption className="font-mono-ui mt-3 text-center text-[11px] tracking-[0.18em] uppercase opacity-50">
-              {personal.name}
-            </figcaption>
-          </figure>
+          <p className="mt-8 text-sm" style={{ color: "var(--mute)" }}>
+            Each block on the chain is a project. Hover to read it, click to jump to it, drag to turn
+            the chain.
+          </p>
         </div>
       </div>
     </section>

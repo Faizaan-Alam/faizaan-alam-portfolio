@@ -73,27 +73,15 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-8">
-        <header className="max-w-2xl">
-          <p className="font-mono-ui text-xs tracking-[0.22em] uppercase opacity-60">
-            08 · Contact
-          </p>
-          <h2 className="font-display mt-3 text-4xl tracking-tight">Write to me.</h2>
-          <p className="mt-3 text-base-content/70">{personal.availability}</p>
-        </header>
+    <section id="contact" className="band">
+      <div className="wrap">
+        <h2 className="section-title">Write to me.</h2>
+        <p className="lede">{personal.availability}</p>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <form
-            className="card-hover relative border border-base-300 bg-base-100 p-6 sm:p-8"
-            onSubmit={onSubmit}
-            noValidate={false}
-          >
-            <p className="font-mono-ui text-[11px] tracking-[0.18em] uppercase opacity-50">
-              Message
-            </p>
-            <p className="mt-2 text-sm text-base-content/70">
-              Name, email, and a note. It arrives in my inbox, and I reply to the address you give.
+        <div className="mt-12 grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+          <form className="relative" onSubmit={onSubmit}>
+            <p style={{ color: "var(--mute)" }}>
+              Your message goes straight to my inbox, and I reply to the email you enter.
             </p>
 
             <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -110,10 +98,8 @@ export default function Contact() {
             </div>
 
             <div className="mt-6 grid gap-5">
-              <label className="block" htmlFor="contact-name">
-                <span className="font-mono-ui text-[11px] tracking-[0.18em] uppercase opacity-50">
-                  Name
-                </span>
+              <label className="field" htmlFor="contact-name">
+                <span>Name</span>
                 <input
                   id="contact-name"
                   name="name"
@@ -122,14 +108,10 @@ export default function Contact() {
                   autoComplete="name"
                   value={form.name}
                   onChange={update("name")}
-                  className="input input-bordered mt-2 w-full rounded-none"
                 />
               </label>
-
-              <label className="block" htmlFor="contact-email">
-                <span className="font-mono-ui text-[11px] tracking-[0.18em] uppercase opacity-50">
-                  Email
-                </span>
+              <label className="field" htmlFor="contact-email">
+                <span>Email</span>
                 <input
                   id="contact-email"
                   name="email"
@@ -138,14 +120,10 @@ export default function Contact() {
                   autoComplete="email"
                   value={form.email}
                   onChange={update("email")}
-                  className="input input-bordered mt-2 w-full rounded-none"
                 />
               </label>
-
-              <label className="block" htmlFor="contact-message">
-                <span className="font-mono-ui text-[11px] tracking-[0.18em] uppercase opacity-50">
-                  Message
-                </span>
+              <label className="field" htmlFor="contact-message">
+                <span>Message</span>
                 <textarea
                   id="contact-message"
                   name="message"
@@ -153,32 +131,26 @@ export default function Contact() {
                   rows={6}
                   value={form.message}
                   onChange={update("message")}
-                  className="textarea textarea-bordered mt-2 w-full rounded-none text-base leading-relaxed"
                 />
               </label>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <button
-                type="submit"
-                className="btn btn-primary"
-                disabled={status === "sending"}
-              >
+            <div className="mt-6">
+              <button type="submit" className="btn-run" disabled={status === "sending"}>
                 {status === "sending" ? "Sending…" : "Send message"}
               </button>
-              <a href={`mailto:${personal.email}`} className="link link-hover text-sm">
-                Or email {personal.email}
-              </a>
             </div>
 
             <div className="mt-4 min-h-6" aria-live="polite">
               {status === "success" ? (
-                <p className="text-sm text-success">{personal.contactForm.success}</p>
+                <p className="text-[0.95rem]" style={{ color: "#8fe3a8" }}>
+                  {personal.contactForm.success}
+                </p>
               ) : null}
               {status === "error" ? (
-                <p className="text-sm text-error">
+                <p className="text-[0.95rem]" style={{ color: "#ff9a8a" }}>
                   {error || personal.contactForm.error}{" "}
-                  <a href={`mailto:${personal.email}`} className="link">
+                  <a href={`mailto:${personal.email}`} className="underline">
                     {personal.email}
                   </a>
                 </p>
@@ -186,15 +158,15 @@ export default function Contact() {
             </div>
           </form>
 
-          <ul className="grid content-start gap-4">
+          <ul className="content-start">
             {links.map((item) => (
-              <li key={item.label} className="card-hover border border-base-300 bg-base-100 p-5">
-                <p className="font-mono-ui text-[11px] tracking-[0.18em] uppercase opacity-50">
+              <li key={item.label} className="border-t py-5" style={{ borderColor: "var(--line)" }}>
+                <p className="text-sm" style={{ color: "var(--mute)" }}>
                   {item.label}
                 </p>
                 <a
                   href={item.href}
-                  className="mt-2 inline-block text-lg underline-offset-4 hover:underline"
+                  className="mt-1 inline-block text-xl font-semibold break-all underline-offset-4 hover:underline"
                   target={item.href.startsWith("http") ? "_blank" : undefined}
                   rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 >

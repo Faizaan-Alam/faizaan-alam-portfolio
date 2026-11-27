@@ -6,30 +6,20 @@
  */
 export const experience = [
   {
-    role: "Web Development Intern",
+    role: "Web Developer, Blog Writer & SEO Optimiser (Intern)",
+    roles: ["Web Developer", "Blog Writer", "SEO Optimiser"],
     org: "Tekraze",
     duration: "Present",
     type: "Internship",
     summary:
-      "Contribute to web development for the company's site and digital presence, including content research, writing, and on-page SEO.",
+      "Three roles at once: I build Tekraze's websites, write its blog posts, and optimise both for search.",
     points: [
-      "Support the company website and digital presence.",
-      "Research and write content, and implement on-page SEO to improve search visibility.",
+      "Web Developer: built and maintain the Tekraze marketing site and its service pages.",
+      "Blog Writer: research and write blog posts and web content.",
+      "SEO Optimiser: on-page SEO, titles, meta descriptions and internal links to improve search visibility.",
     ],
-    technologies: ["Web development", "Content", "SEO"],
-  },
-  {
-    role: "Web Development Intern",
-    org: "3skil",
-    duration: "Previous",
-    type: "Internship",
-    summary:
-      "Built full-stack MERN applications, including a job portal with authentication, listings, and application management.",
-    points: [
-      "Developed multiple full-stack MERN applications, including a job portal for seekers and employers.",
-      "Integrated third-party APIs for image storage and authentication across frontend and backend.",
-    ],
-    technologies: ["MongoDB", "Express", "React", "Node.js", "JWT", "Cloudinary"],
+    technologies: ["Next.js", "React", "Blog writing", "SEO"],
+    link: "https://markettingtekraze.vercel.app",
   },
   {
     role: "Campus Ambassador Intern",

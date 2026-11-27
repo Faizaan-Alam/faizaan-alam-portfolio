@@ -5,6 +5,7 @@ import Experience from "./components/Experience"
 import Footer from "./components/Footer"
 import Hero from "./components/Hero"
 import Hobbies from "./components/Hobbies"
+import MotionReel from "./components/MotionReel"
 import Navbar from "./components/Navbar"
 import Projects from "./components/Projects"
 import Skills from "./components/Skills"
@@ -13,22 +14,26 @@ import Sports from "./components/Sports"
 export default function App() {
   return (
     <>
-      <a href="#about" className="skip-link btn btn-primary btn-sm">
+      <a href="#about" className="skip-link btn-run">
         Skip to content
       </a>
+      <div className="ledger-bg" aria-hidden="true" />
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Hobbies />
-        <Sports />
-        <Achievements />
-        <Contact />
-      </main>
-      <Footer />
+      <div className="page">
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          <Projects />
+          <MotionReel />
+          <Hobbies />
+          <Sports />
+          <Achievements />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </>
   )
 }

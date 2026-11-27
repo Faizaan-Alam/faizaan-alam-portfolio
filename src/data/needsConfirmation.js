@@ -7,7 +7,7 @@
 export const needsConfirmation = [
   {
     item: "Internship dates",
-    note: "Resume lists Tekraze as Present and 3skil / EDC IIT Delhi as Previous, with no months or years.",
+    note: "Resume lists Tekraze as Present and EDC IIT Delhi as Previous, with no months or years.",
   },
   {
     item: "Sports medals conflict",
