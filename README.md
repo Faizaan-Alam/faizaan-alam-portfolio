@@ -95,37 +95,19 @@ If you change your email, edit `email` in `src/data/personal.js`.
 
 ## Deploy
 
-### Vercel (simplest, matches your other sites)
+The live site is on Vercel: https://faizaan-alam-portfolio.vercel.app. Every push to `main` deploys automatically.
 
-1. Push this folder to GitHub.
-2. Import the repo in [Vercel](https://vercel.com).
-3. Framework: Vite. Build command: `npm run build`. Output: `dist`.
-4. Leave `VITE_BASE` unset so the site is served from `/`.
-
-### GitHub Pages
-
-1. Push to GitHub.
-2. Repo **Settings → Pages → Source: GitHub Actions**.
-3. The workflow in `.github/workflows/deploy.yml` builds with `VITE_BASE=/<repo-name>/`.
-4. If this repo is a user site (`Faizaan-Alam.github.io`) or you attach a custom domain, set `VITE_BASE` to `/` in that workflow.
+1. Import the repo in [Vercel](https://vercel.com).
+2. Framework: Vite. Build command: `npm run build`. Output: `dist`.
+3. Leave `VITE_BASE` unset so the site is served from `/`.
 
 ### Custom domain
 
-After Vercel or GitHub Pages is live:
+After the Vercel site is live:
 
 1. Buy or point a domain (Namecheap, Cloudflare, Google Domains, etc.).
 2. **Vercel:** Project → Settings → Domains → add `yourdomain.com` and follow the DNS records.
-3. **GitHub Pages:** Settings → Pages → Custom domain. Add a `CNAME` file in `public/` containing your domain, or set it in the GitHub UI. At your DNS host, add:
-
-   ```text
-   CNAME  www  <username>.github.io
-   A      @    185.199.108.153
-   A      @    185.199.109.153
-   A      @    185.199.110.153
-   A      @    185.199.111.153
-   ```
-
-4. Do not hardcode a temporary `*.vercel.app` URL inside `src/data/`. Keep links relative (`/resume/...`) except for GitHub, LinkedIn, and live project demos.
+3. Do not hardcode a temporary `*.vercel.app` URL inside `src/data/`. Keep links relative (`/resume/...`) except for GitHub, LinkedIn, and live project demos.
 
 ## Push to GitHub
 
@@ -146,4 +128,4 @@ git push -u origin main
 - DaisyUI 5 (20 themes)
 - FormSubmit for the contact form (no backend; first message needs an inbox confirmation)
 
-The site is a static build. You can host it on GitHub Pages, Vercel, Netlify, or a phone/server that can serve the `dist/` folder.
+The site is a static build. You can host it on Vercel, Netlify, or a phone/server that can serve the `dist/` folder.
