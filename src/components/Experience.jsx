@@ -17,6 +17,7 @@ export default function Experience() {
                 <p className="display text-4xl">{job.org}</p>
                 <p className="mt-2 text-sm" style={{ color: job.duration === "Present" ? "var(--accent)" : "var(--mute)" }}>
                   {job.duration === "Present" ? "Current" : "Earlier"}, {job.type.toLowerCase()}
+                  {job.since ? `, ${job.since}` : ""}
                 </p>
               </div>
               <div>

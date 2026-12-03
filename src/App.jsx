@@ -8,6 +8,7 @@ import Hobbies from "./components/Hobbies"
 import MotionReel from "./components/MotionReel"
 import Navbar from "./components/Navbar"
 import Projects from "./components/Projects"
+import Research from "./components/Research"
 import Skills from "./components/Skills"
 import Sports from "./components/Sports"
 
@@ -27,6 +28,7 @@ export default function App() {
           <Experience />
           <Projects />
           <MotionReel />
+          <Research />
           <Hobbies />
           <Sports />
           <Achievements />

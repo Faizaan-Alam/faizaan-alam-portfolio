@@ -3,40 +3,12 @@
  * Sports medals live primarily in sports.js; they are summarised here.
  */
 export const achievements = [
-  {
-    title: "College Athletics Team Captain",
-    detail: "Gold, silver, and bronze in sprint events. 100m specialist.",
-    year: null,
-    kind: "Sport",
-  },
-  {
-    title: "Chief Editor, Pratibimb 4.0",
-    detail: "IEEE BVCOE annual technical magazine, plus its public website.",
-    year: null,
-    kind: "Editorial",
-  },
-  {
-    title: "President, Qaafila",
-    detail: "Literary society of BVP. Workshop “Main Shayar Toh Nahi”; official site.",
-    year: "2026-27",
-    kind: "Leadership",
-  },
-  {
-    title: "Chairperson, IEEE CS Subchapter",
-    detail: "Innovicon, WIE Week, UXplore, FunIEEE.",
-    year: null,
-    kind: "Leadership",
-  },
-  {
-    title: "B.Tech CSE (AI/ML), CGPA 8.35",
-    detail: "Guru Gobind Singh Indraprastha University.",
-    year: null,
-    kind: "Academic",
-  },
-  {
-    title: "Class XII, 88.6%",
-    detail: "CBSE · Hansraj Model School.",
-    year: "2025",
-    kind: "Academic",
-  },
+  { title: "Winner at the BVEST event", detail: "With ANUBANDH, the blockchain identity platform.", year: null, kind: "Competition" },
+  { title: "Best Video Title", detail: "AI film-making competition.", year: null, kind: "Film" },
+  { title: "Best Chapter Head trophy", detail: "IEEE.", year: null, kind: "Leadership" },
+  { title: "Chief Editor trophy", detail: "For editorial work as Chief Editor.", year: null, kind: "Editorial" },
+  { title: "Athletics medals", detail: "Silver in 100m and gold in relay at Ranbhumi, BVCOE. 4th place in relay at IPU.", year: "2026", kind: "Sport" },
+  { title: "Songs in my own voice", detail: "Created with AI. A personal achievement.", year: null, kind: "Personal" },
+  { title: "B.Tech CSE (AI/ML), CGPA 8.5", detail: "Guru Gobind Singh Indraprastha University.", year: null, kind: "Academic" },
+  { title: "Class XII, 88.6%", detail: "CBSE, Hansraj Model School.", year: "2025", kind: "Academic" },
 ]

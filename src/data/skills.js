@@ -8,6 +8,36 @@
  */
 export const skillGroups = [
   {
+    id: "content",
+    title: "SEO and content",
+    items: [
+      { name: "On-page SEO", evidence: "Tekraze" },
+      { name: "Rank Math", evidence: "Tekraze click-through tracking" },
+      { name: "Blog writing", evidence: "30+ blogs at Tekraze" },
+      { name: "Magazine editing", evidence: "Pratibimb 4.0, Chief Editor" },
+    ],
+  },
+  {
+    id: "motion",
+    title: "Motion and AI",
+    items: [
+      { name: "Python motion graphics", evidence: "Tekraze brand video" },
+      { name: "Three.js", evidence: "Tekraze brand video, this portfolio" },
+      { name: "GSAP", evidence: "Motion section on this site" },
+      { name: "AI video", evidence: "Self-initiated work, film-making competition" },
+      { name: "AI coding tools", evidence: "AI-assisted development" },
+    ],
+  },
+  {
+    id: "hardware",
+    title: "Hardware and games",
+    items: [
+      { name: "ESP32", evidence: "Spandan smartwatch" },
+      { name: "Bluetooth", evidence: "Spandan companion app" },
+      { name: "Phaser 3", evidence: "Foil Ball Cricket" },
+    ],
+  },
+  {
     id: "languages",
     title: "Programming",
     items: [

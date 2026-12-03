@@ -6,36 +6,51 @@
  */
 export const experience = [
   {
-    role: "Web Developer, Blog Writer & SEO Optimiser (Intern)",
-    roles: ["Web Developer", "Blog Writer", "SEO Optimiser"],
+    role: "Web Developer and SEO Content Writer (Intern)",
+    roles: ["Web Developer", "SEO Optimiser", "Content Writer", "Research Engineer"],
     org: "Tekraze",
     duration: "Present",
+    since: "since June 2026",
     type: "Internship",
     summary:
-      "Three roles at once: I build Tekraze's websites, write its blog posts, and optimise both for search.",
+      "I build and fix Tekraze's website, write its blogs, optimise them for search, and research AI tools.",
     points: [
-      "Web Developer: built and maintain the Tekraze marketing site and its service pages.",
-      "Blog Writer: research and write blog posts and web content.",
-      "SEO Optimiser: on-page SEO, titles, meta descriptions and internal links to improve search visibility.",
+      "Built the company's marketing website and corrected its front page.",
+      "Wrote 30+ blogs, including a data structures and algorithms series and AI news.",
+      "Optimised link titles, image alt text, paragraph length and internal linking.",
+      "Raised search click-through rate from 0.32% to 1.32% (Rank Math).",
+      "Created a brand promotion motion graphics video using Python and Three.js.",
     ],
-    technologies: ["Next.js", "React", "Blog writing", "SEO"],
+    technologies: ["Next.js", "Python", "Three.js", "SEO", "Rank Math"],
     link: "https://markettingtekraze.vercel.app",
   },
   {
-    role: "Campus Ambassador Intern",
+    role: "Campus Ambassador and Outreach Partner (Intern)",
     org: "EDC IIT Delhi",
     duration: "Previous",
     type: "Internship",
     summary:
-      "Promoted IIT Delhi initiatives and events on campus through outreach, social media, and peer networks.",
+      "Outreach partner for EDC IIT Delhi.",
     points: [
-      "Drove student participation in EDC IIT Delhi initiatives and events.",
+      "Grew followers on EDC's pages, promoted its initiatives to students at other colleges, and completed outreach tasks.",
     ],
     technologies: [],
   },
 ]
 
 export const leadership = [
+  {
+    role: "Sports Council Lead",
+    org: "College sports council",
+    duration: "This year",
+    points: ["The team won 14 medals under my leadership."],
+  },
+  {
+    role: "Deputy Campus Director",
+    org: "Hult Prize ideathon",
+    duration: null,
+    points: ["Deputy campus director for the Hult Prize."],
+  },
   {
     role: "Chairperson",
     org: "IEEE Computer Society Subchapter",

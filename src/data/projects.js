@@ -9,6 +9,75 @@
  */
 export const projects = [
   {
+    id: "spandan",
+    title: "Spandan",
+    tag: "Hardware · In development",
+    featured: true,
+    description:
+      "A solo smartwatch prototype for deaf users on an ESP32, with an OLED screen and three buttons, and an Android companion app over Bluetooth. I am developing custom sound alerts: users record and name a sound, such as a cooker whistle, for the app to listen for.",
+    highlights: [
+      "Watch runs clock, alarms, timers and weather.",
+      "Companion app forwards WhatsApp notifications to the watch. Sound alerts are still in testing.",
+    ],
+    technologies: ["ESP32", "C++", "Arduino", "Android", "Bluetooth"],
+    github: "",
+    live: "",
+    image: "",
+  },
+  {
+    id: "anubandh",
+    title: "ANUBANDH",
+    tag: "Web3 · SIH",
+    featured: true,
+    description:
+      "Smart India Hackathon problem SIH26125 (Bharat Electronics Limited): a permissioned EVM platform for decentralized identity, smart-contract RBAC, NFT asset management, signed attestations, and a tamper-evident audit trail.",
+    highlights: [
+      "Won at the BVEST event.",
+      "On-chain DID registration, key rotation, and revocation.",
+      "Next.js portal plus an installable verifier PWA with genuine offline gating.",
+    ],
+    technologies: [
+      "Solidity",
+      "Foundry",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Next.js",
+      "ethers.js",
+    ],
+    github: "https://github.com/Faizaan-Alam/anubandh-sih26125",
+    live: "https://anubandh-web.vercel.app",
+    image: "/images/projects/anubandh.svg",
+  },
+  {
+    id: "model-judge",
+    title: "ModelJudge AI",
+    tag: "AI / systems",
+    featured: true,
+    description:
+      "Multi-service platform for explainable evaluation of tabular ML models. A React/TypeScript client, Express API, BullMQ worker, FastAPI ML service, and object storage produce a composite ModelJudge Score across performance, robustness, efficiency, explainability, and reproducibility.",
+    highlights: [
+      "Five-service architecture with Docker Compose.",
+      "SHAP/LIME explanations owned by the Python ML service, not the Node layer.",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Express",
+      "Socket.io",
+      "FastAPI",
+      "MongoDB",
+      "Redis",
+      "MinIO",
+      "Docker Compose",
+      "GitHub Actions",
+    ],
+    github: "https://github.com/Faizaan-Alam/model-judge-Ai",
+    live: "",
+    image: "/images/projects/model-judge.svg",
+  },
+  {
     id: "tekraze-marketing",
     title: "Tekraze marketing site",
     tag: "Internship · Web",
@@ -22,6 +91,19 @@ export const projects = [
     technologies: ["Next.js", "React", "TypeScript", "Vercel", "SEO"],
     github: "https://github.com/Faizaan-Alam/marketting.tekraze",
     live: "https://markettingtekraze.vercel.app",
+    image: "",
+  },
+  {
+    id: "foil-ball",
+    title: "Foil Ball Cricket",
+    tag: "Game",
+    featured: true,
+    description:
+      "The cricket we all played indoors: your hand is the bat, a crumpled foil ball is the ball, and the room's furniture decides the rules.",
+    highlights: ["Live and playable in the browser."],
+    technologies: ["Phaser 3", "TypeScript", "Vite"],
+    github: "",
+    live: "https://foil-ball-cricket.vercel.app",
     image: "",
   },
   {
@@ -55,58 +137,6 @@ export const projects = [
     github: "https://github.com/Faizaan-Alam/pratibimb",
     live: "https://pratibimb-mu.vercel.app",
     image: "/images/projects/pratibimb.svg",
-  },
-  {
-    id: "model-judge",
-    title: "ModelJudge AI",
-    tag: "AI / systems",
-    featured: true,
-    description:
-      "Multi-service platform for explainable evaluation of tabular ML models. A React/TypeScript client, Express API, BullMQ worker, FastAPI ML service, and object storage produce a composite ModelJudge Score across performance, robustness, efficiency, explainability, and reproducibility.",
-    highlights: [
-      "Five-service architecture with Docker Compose.",
-      "SHAP/LIME explanations owned by the Python ML service, not the Node layer.",
-    ],
-    technologies: [
-      "React",
-      "TypeScript",
-      "Express",
-      "Socket.io",
-      "FastAPI",
-      "MongoDB",
-      "Redis",
-      "MinIO",
-      "Docker Compose",
-      "GitHub Actions",
-    ],
-    github: "https://github.com/Faizaan-Alam/model-judge-Ai",
-    live: "",
-    image: "/images/projects/model-judge.svg",
-  },
-  {
-    id: "anubandh",
-    title: "ANUBANDH",
-    tag: "Web3 · SIH",
-    featured: true,
-    description:
-      "Smart India Hackathon problem SIH26125 (Bharat Electronics Limited): a permissioned EVM platform for decentralized identity, smart-contract RBAC, NFT asset management, signed attestations, and a tamper-evident audit trail.",
-    highlights: [
-      "On-chain DID registration, key rotation, and revocation.",
-      "Next.js portal plus an installable verifier PWA with genuine offline gating.",
-    ],
-    technologies: [
-      "Solidity",
-      "Foundry",
-      "TypeScript",
-      "Express",
-      "PostgreSQL",
-      "Prisma",
-      "Next.js",
-      "ethers.js",
-    ],
-    github: "https://github.com/Faizaan-Alam/anubandh-sih26125",
-    live: "https://anubandh-web.vercel.app",
-    image: "/images/projects/anubandh.svg",
   },
   {
     id: "qaafila",
@@ -144,7 +174,7 @@ export const projects = [
     id: "talksy",
     title: "Talksy",
     tag: "Realtime",
-    featured: true,
+    featured: false,
     description:
       "Real-time chat and video calling platform with JWT authentication and Stream APIs for messaging and call infrastructure. Zustand on the client; React Native frontend noted as in progress on the resume.",
     highlights: [

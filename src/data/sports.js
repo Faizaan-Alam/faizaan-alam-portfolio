@@ -1,14 +1,6 @@
 /**
- * Sports.
- *
- * Confirmed by Faizaan (site medals):
- *   Gold 100m, Silver 100m, Bronze 300m
- *
- * Also on the resume:
- *   College Athletics Team Captain; 100m & 200m sprinter
- *
- * See src/data/needsConfirmation.js for medal details that differ
- * between the resume and the brief (mixed relay gold, 200m bronze).
+ * Sports. Medals as confirmed by Faizaan:
+ * silver 100m and gold relay (Ranbhumi, BVCOE), 4th in relay at IPU 2026.
  */
 export const sports = {
   title: "On the track",
@@ -19,8 +11,8 @@ export const sports = {
   events: ["100m", "200m"],
   image: "/images/sports/sprint.svg",
   medals: [
-    { place: "Gold", event: "100m sprint", source: "confirmed" },
-    { place: "Silver", event: "100m sprint", source: "confirmed" },
-    { place: "Bronze", event: "300m", source: "confirmed" },
+    { place: "Silver", event: "100m, Ranbhumi BVCOE", source: "confirmed" },
+    { place: "Gold", event: "Relay, Ranbhumi BVCOE", source: "confirmed" },
+    { place: "4th", event: "Relay, IPU 2026", source: "confirmed" },
   ],
 }
